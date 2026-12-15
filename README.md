@@ -115,5 +115,5 @@ conditional aggregation with CASE WHEN.
 ## Files
 - `f1_analysis.sql`: setup and validation scripts, then 18 questions with
   variants (Q6b, Q7b, Q10b, Q10c), each with the question as a comment
-- `dashboard/`: Power BI file and screenshots 
+-  Power BI file and screenshots 
 
