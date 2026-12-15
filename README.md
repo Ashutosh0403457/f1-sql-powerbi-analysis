@@ -25,6 +25,8 @@ Tables used: `results`, `races`, `drivers`, `constructors`, `status`, `pit_stops
   drivers 861; constructors 212; status 139.
 - Checks run: 0 duplicate result IDs, 0 races without results, seasons
   covered 1950-2024.
+- 211 of the 212 constructors have race results. The one without (Eagle) is
+  why the dashboard's Constructors card shows 211.
 - `position` is NULL for 10,953 non-finishers, so `positionOrder` is used for
   ranking and `position IS NOT NULL` is used to identify finishers.
 - 1,638 results (about 6%) have `grid = 0` (pit lane start or missing grid
@@ -57,11 +59,13 @@ conditional aggregation with CASE WHEN.
    led after round 21, and Verstappen finished ahead after Abu Dhabi.
 
 ### Constructors and reliability
-7. **Reliability improved dramatically:** the share of entries ending in a
-   DNF was about 51-55% in the 1950s to 1970s, peaked at 61.5% in the 1980s,
-   then fell to 32.2% in the 2000s, 19.7% in the 2010s and 14.5% in the 2020s.
-8. **Small teams struggled most:** Osella failed to finish 87.3% of its
-   entries (220 of 252) and March 63.4%.
+7. **Reliability improved dramatically:** among drivers who started a race,
+   the DNF rate was about 48-50% in the 1950s to 1970s, peaked at 55.9% in
+   the 1980s, was 49.8% in the 1990s, then fell to 31.9% in the 2000s, 19.4%
+   in the 2010s and 14.3% in the 2020s.
+8. **Older teams had the worst reliability:** among teams with 200+ race
+   starts, Larrousse (59.5%), March (57.5%) and Minardi (55.1%) had the
+   highest DNF rates, and even Team Lotus failed to finish 51.4% of its starts.
 9. **Mercedes dominance:** 31-37% of all constructor points in every season
    from 2014 to 2020, roughly three times an average team's share.
 
@@ -81,10 +85,14 @@ conditional aggregation with CASE WHEN.
 - **Sprint points are missing.** Points come from race results only, so
   sprint points (2021 onward) are excluded and some recent totals are lower
   than official standings (for example 2021: 388.5 vs 395.5 for Verstappen).
-- **Duplicate winner rows.** There are 1,128 rows with `positionOrder = 1`
-  but 1,125 races, because 3 races (IDs 780, 784 and 828) have two such rows.
-  The difference is 0.3% and does not change any conclusion. The cause was
-  not investigated.
+- **Shared drives.** There are 1,128 rows with `positionOrder = 1` but 1,125
+  races, because 3 early races have two winner rows: the 1951 French GP
+  (Fangio and Fagioli), the 1956 Argentine GP (Fangio and Musso) and the 1957
+  British GP (Moss and Brooks). In each, both drivers have the same grid
+  position and a split share of the points, which is the pattern of two
+  drivers sharing one car. Win counts therefore credit both drivers, and Q6
+  counts the 1951 French GP twice (both started 7th). The effect is 0.3% and
+  does not change any conclusion.
 - **Renamed teams are separate.** Constructors that changed name (for example
   Force India / Racing Point / Aston Martin, or Renault / Alpine) appear as
   separate teams.
@@ -92,9 +100,12 @@ conditional aggregation with CASE WHEN.
   seasons include Indy 500 rounds, which can distort early-era results.
 - **Points systems changed** over time (for example in 2010), so compare
   within a season rather than across eras.
-- **DNF definition.** A DNF is any status other than "Finished" or a lapped
-  finish, so it also includes disqualifications and similar non-mechanical
-  statuses.
+- **DNF definition.** Drivers who never started (Did not qualify, Did not
+  prequalify, Withdrew) are excluded from both the DNF count and the
+  denominator. A first version counted them as DNFs and overstated the rates,
+  for example 61.5% instead of 55.9% for the 1980s. A DNF is any other status
+  except "Finished" or a lapped finish, so it still includes disqualifications
+  and non-mechanical retirements such as accidents and collisions.
 - **Pit stop data starts in 2011.** The recorded time is time in the pit lane
   (about 20-25 seconds), not only the time the car is stationary. Stops of
   60 seconds or more are excluded because they are mostly red-flag or repair
@@ -104,9 +115,5 @@ conditional aggregation with CASE WHEN.
 ## Files
 - `f1_analysis.sql`: setup and validation scripts, then 18 questions with
   variants (Q6b, Q7b, Q10b, Q10c), each with the question as a comment
-- `dashboard/`: Power BI file and screenshots (coming soon)
+- `dashboard/`: Power BI file and screenshots 
 
-## Next steps
-- Power BI dashboard (overview, drivers, constructors and strategy pages)
-- Excel pivot table and chart
-- AI vs me: compare LLM-written SQL with mine
