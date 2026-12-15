@@ -273,26 +273,25 @@ FROM pole_starts
 ORDER BY decade;
 
 
--- Q10: Which constructors fail to finish races most often?
--- DNF = any status other than 'Finished' or a lapped finish ('+1 Lap', etc.)
--- Only teams with 200+ entries, so tiny teams don't distort the ranking.
+-- Q10: Which constructors fail to finish races most often? (starters only, 200+ starts)
 WITH constructor_stats AS (
     SELECT
         c.name AS constructor,
-        COUNT(*) AS total_entries,
+        COUNT(*) AS starters,
         SUM(CASE WHEN s.status <> 'Finished' AND s.status NOT LIKE '+%' THEN 1 ELSE 0 END) AS dnfs
     FROM results_clean r
     JOIN status s       ON r.statusId = s.statusId
     JOIN constructors c ON r.constructorId = c.constructorId
+    WHERE s.status NOT IN ('Did not qualify', 'Did not prequalify', 'Withdrew')
     GROUP BY c.constructorId, c.name
 )
 SELECT
     constructor,
-    total_entries,
+    starters,
     dnfs,
-    CAST(ROUND(100.0 * dnfs / total_entries, 1) AS DECIMAL(5,1)) AS dnf_rate
+    CAST(ROUND(100.0 * dnfs / starters, 1) AS DECIMAL(5,1)) AS dnf_rate
 FROM constructor_stats
-WHERE total_entries >= 200
+WHERE starters >= 200
 ORDER BY dnf_rate DESC;
 
 
@@ -302,28 +301,29 @@ SELECT TOP 10
     COUNT(*) AS occurrences
 FROM results_clean r
 JOIN status s ON r.statusId = s.statusId
-WHERE s.status <> 'Finished' AND s.status NOT LIKE '+%'
+WHERE s.status <> 'Finished' AND s.status NOT LIKE '+%' AND s.status NOT IN ('Did not qualify', 'Did not prequalify', 'Withdrew')
 GROUP BY s.status
 ORDER BY occurrences DESC;
 
 
--- Q10c: How has the DNF rate changed by decade? (backs up the "reliability improved" insight)
--- Note: "DNF" here also includes disqualifications and similar non-mechanical statuses.
+-- Q10c: DNF rate by decade, counting only drivers who actually started the race
+-- Excludes 'Did not qualify', 'Did not prequalify' and 'Withdrew' (never started).
 WITH decade_stats AS (
     SELECT
         (ra.year / 10) * 10 AS decade,
-        COUNT(*) AS total_entries,
+        COUNT(*) AS starters,
         SUM(CASE WHEN s.status <> 'Finished' AND s.status NOT LIKE '+%' THEN 1 ELSE 0 END) AS dnfs
     FROM results_clean r
     JOIN races ra  ON r.raceId = ra.raceId
     JOIN status s  ON r.statusId = s.statusId
+    WHERE s.status NOT IN ('Did not qualify', 'Did not prequalify', 'Withdrew')
     GROUP BY (ra.year / 10) * 10
 )
 SELECT
     decade,
-    total_entries,
+    starters,
     dnfs,
-    CAST(ROUND(100.0 * dnfs / total_entries, 1) AS DECIMAL(5,1)) AS dnf_rate
+    CAST(ROUND(100.0 * dnfs / starters, 1) AS DECIMAL(5,1)) AS dnf_rate
 FROM decade_stats
 ORDER BY decade;
 
