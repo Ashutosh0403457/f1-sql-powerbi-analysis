@@ -1,0 +1,7 @@
+{
+  "name": "F1 Red",
+  "dataColors": ["#E10600", "#38383F", "#15151E", "#9B9B9B", "#FF8A80", "#6C6C74"],
+  "background": "#FFFFFF",
+  "foreground": "#15151E",
+  "tableAccent": "#E10600"
+}
