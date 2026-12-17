@@ -7,8 +7,9 @@ Power BI for the visuals.
 
 ## Tools
 - **SQL Server (SSMS):** data import, cleaning, analysis
-- **Power BI:** dashboard (in progress)
-- **Excel:** pivot table and chart (planned)
+- **Power BI:** 3-page dashboard (Overview, Title Battle, Constructors) with a
+  custom dark theme and page navigation
+
 
 ## Dataset
 Formula 1 World Championship (1950-2024), Kaggle (Ergast-based).
@@ -81,6 +82,20 @@ conditional aggregation with CASE WHEN.
     24.98 s. This is a correlation: faster teams are quick in the pits and also
     finish higher, so the pit stop alone does not explain the result.
 
+## Dashboard
+Three-page Power BI report built on the SQL Server database, using DAX
+measures, slicers and a custom dark theme. Figures were reconciled with the
+SQL results.
+
+### Overview
+![Overview](page1_overview.png)
+
+### Title Battle: 2021 (race points only)
+![Title Battle](page2_title_battle.png)
+
+### Constructors and strategy
+![Constructors](page3_constructors.png)
+
 ## Limitations
 - **Sprint points are missing.** Points come from race results only, so
   sprint points (2021 onward) are excluded and some recent totals are lower
@@ -113,7 +128,7 @@ conditional aggregation with CASE WHEN.
   which circuits were on the calendar.
 
 ## Files
-- `f1_analysis.sql`: setup and validation scripts, then 18 questions with
-  variants (Q6b, Q7b, Q10b, Q10c), each with the question as a comment
--  Power BI file and screenshots 
+- `f1_analysis.sql`: setup and validation scripts, then 18 questions each with the question as a comment
+-  Power BI file (`f1_dashboard.pbix`), theme, background image
+  and page screenshots
 
