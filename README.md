@@ -88,13 +88,13 @@ measures, slicers and a custom dark theme. Figures were reconciled with the
 SQL results.
 
 ### Overview
-![Overview](page1_overview.png)
+![Overview](dashboard/page1_overview.png)
 
 ### Title Battle: 2021 (race points only)
-![Title Battle](page2_title_battle.png)
+![Title Battle](dashboard/page2_title_battle.png)
 
 ### Constructors and strategy
-![Constructors](page3_constructors.png)
+![Constructors](dashboard/page3_constructors.png)
 
 ## Limitations
 - **Sprint points are missing.** Points come from race results only, so
@@ -129,6 +129,5 @@ SQL results.
 
 ## Files
 - `f1_analysis.sql`: setup and validation scripts, then 18 questions each with the question as a comment
--  Power BI file (`f1_dashboard.pbix`), theme, background image
-  and page screenshots
+-  dashboard/: Power BI file (f1_dashboard.pbix), theme, icons, background image and page screenshots
 
