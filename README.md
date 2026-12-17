@@ -91,7 +91,7 @@ SQL results.
 ![Overview](dashboard/page1_overview.png)
 
 ### Title Battle: 2021 (race points only)
-![Title Battle](dashboard/page2_title_battle.png)
+![Title Battle](dashboard/page2_Title_Battle.png)
 
 ### Constructors and strategy
 ![Constructors](dashboard/page3_constructors.png)
